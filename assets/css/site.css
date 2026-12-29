@@ -26,8 +26,6 @@
   --on-accent: #fff;
   --link: #0b5c60;
   --link-hover: #073e41;
-  --tag: #dceae7;
-  --tag-ink: #0b4f52;
   --ring: #fff;
   --glow: rgb(11 92 96 / 0.2);
   --geta: #0f6b6e;
@@ -63,8 +61,6 @@
     --on-accent: #08181b;
     --link: #86d0ca;
     --link-hover: #b4e5e0;
-    --tag: #173b42;
-    --tag-ink: #b4e5e0;
     --ring: #1d434a;
     --glow: rgb(92 193 178 / 0.22);
     --geta: #5cc1b2;
@@ -92,8 +88,6 @@
   --on-accent: #08181b;
   --link: #86d0ca;
   --link-hover: #b4e5e0;
-  --tag: #173b42;
-  --tag-ink: #b4e5e0;
   --ring: #1d434a;
   --glow: rgb(92 193 178 / 0.22);
   --geta: #5cc1b2;
@@ -212,19 +206,17 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: roun
 .cards { display: grid; gap: 1.25rem; align-items: start; }
 .card { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 /* Tags sit at the bottom, so cards stretched to the same height still line up */
-.card .tags { margin-top: auto; padding-top: 0.25rem; }
 /* Stands in for a screenshot, so cards without one keep the same layout */
 .card-art { flex: none; height: 11rem; margin-bottom: 0.5rem; border: 1px solid var(--line); border-radius: 8px; background: radial-gradient(circle at 1px 1px, var(--dot) 1.2px, transparent 0) 0 0 / 18px 18px, linear-gradient(180deg, var(--hero-top), var(--hero-bottom)); }
 .card p { color: var(--muted); }
 .card .card-meta { margin-top: -0.4rem; font-size: 0.9375rem; }
 .card img { width: 100%; height: 11rem; object-fit: cover; object-position: top center; border-radius: 8px; border: 1px solid var(--line); margin-bottom: 0.5rem; }
+.card-action, .card .card-note { margin-top: auto; }
 .card-action { padding-top: 0.5rem; }
 .button.small { padding: 0.55rem 0.95rem; font-size: 0.9375rem; }
 .card .button.secondary:hover { background: var(--ground); }
 .card .card-note { padding-top: 0.5rem; font-size: 0.9375rem; font-style: italic; }
 .section-intro { margin-bottom: 1.5rem; }
-.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; list-style: none; margin-top: 0.25rem; }
-.tags li { padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--tag); color: var(--tag-ink); font-size: 0.875rem; font-weight: 550; }
 
 .facts { display: grid; gap: 1.1rem; }
 .facts dt { font-weight: 650; }

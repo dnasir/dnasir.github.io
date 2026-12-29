@@ -1,6 +1,6 @@
 # Client projects, newest first. Shown on the homepage under Projects.
-# The first project gets a full-width card. Everything except name, role, dates,
-# text and tags is optional. `url` is the live site, shown as a button; `note`
+# The first project gets a full-width card. Everything except name, role, dates
+# and text is optional. `url` is the live site, shown as a button; `note`
 # replaces it when there is no public site.
 # Images go in assets/img/projects/, about 960px wide. `image_position` picks which
 # part of the screenshot shows when it's cropped (CSS object-position, default: top).
@@ -18,7 +18,6 @@
     prices. I led the front-end development, then took over as lead developer,
     responsible for project management, software architecture and communication
     with the client.
-  tags: [Vue.js, Vuetify, ASP.NET Core, Microsoft Azure]
 
 - name: HentMeg On-Demand Public Transport Service
   role: Lead developer
@@ -32,7 +31,6 @@
     ride-hailing with the low cost of public transport. The app is the front end
     for Spare Launch, an automated on-demand transport platform by Spare Labs.
     I led its design and development.
-  tags: [Vue.js, Vuetify, ASP.NET Core]
 
 - name: Kolumbus Real-time Map
   role: Lead frontend developer
@@ -46,7 +44,6 @@
     vehicle is. I led the design and development of the front end, worked on the
     Azure Functions that process vehicle data, and helped build the storage
     behind the playback feature.
-  tags: [Vue.js, Vuex, gRPC-Web, ASP.NET Core, Azure Functions, Azure Storage]
 
 - name: HjemJobbHjem
   role: Lead frontend developer
@@ -58,7 +55,6 @@
     over while I focused on other work. I've recently returned to lead a
     complete UI and UX redesign, moving the front end to Vue.js and Vuetify
     and the back end to ASP.NET Core.
-  tags: [Vue.js, Vuetify, ASP.NET Core]
 
 - name: Kolumbus Website
   role: Lead frontend developer
@@ -71,4 +67,3 @@
     The main website for Kolumbus, built on EPiServer CMS. I was part of the
     initial development, with .NET MVC on the back end and Bootstrap on the
     front end, and have worked on its many refreshes and redesigns since.
-  tags: [EPiServer CMS, .NET MVC, Bootstrap]
