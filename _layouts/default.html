@@ -8,5 +8,24 @@
     {{ content }}
   </main>
   {% include footer.html %}
+  <script>
+    (function () {
+      var button = document.querySelector('.theme-toggle');
+      if (!button) return;
+      var root = document.documentElement;
+      var system = window.matchMedia('(prefers-color-scheme: dark)');
+      function theme() { return root.dataset.theme || (system.matches ? 'dark' : 'light'); }
+      function sync() { button.setAttribute('aria-pressed', theme() === 'dark'); }
+      button.addEventListener('click', function () {
+        var next = theme() === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+      system.addEventListener('change', sync);
+      button.hidden = false;
+      sync();
+    })();
+  </script>
 </body>
 </html>

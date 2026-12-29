@@ -1,6 +1,10 @@
 <header class="site-header">
   <div class="wrap">
-    <a class="site-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <p class="site-id">
+      <a class="site-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <span class="site-role" aria-hidden="true">/</span>
+      <span class="site-role">{{ site.tagline }}</span>
+    </p>
     <nav aria-label="Main">
       <ul>
         {% for link in site.navigation %}
@@ -10,6 +14,10 @@
         <li><a href="{{ link.url | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
         {% endfor %}
       </ul>
+      <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
     </nav>
   </div>
 </header>

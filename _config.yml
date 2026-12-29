@@ -31,6 +31,8 @@ github_url:   https://github.com/dnasir
 navigation:
   - title: Experience
     url: /#experience
+  - title: Work
+    url: /#work
   - title: Blog
     url: /blog/
   - title: About
