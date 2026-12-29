@@ -1,0 +1,74 @@
+# Client projects, newest first. Shown on the homepage under Projects.
+# The first project gets a full-width card. Everything except name, role, dates,
+# text and tags is optional. `url` is the live site, shown as a button; `note`
+# replaces it when there is no public site.
+# Images go in assets/img/projects/, about 960px wide. `image_position` picks which
+# part of the screenshot shows when it's cropped (CSS object-position, default: top).
+- name: Kolumbus Official Travel Planner
+  role: Lead frontend developer, then lead developer
+  dates: 2022 to present
+  url: https://reise.kolumbus.no/
+  image: /assets/img/projects/kolumbus-travel-planner.jpg
+  image_position: left top
+  image_alt: The travel planner showing a train journey from Stavanger to Sandnes, with the route drawn on a map
+  text: >-
+    The official travel planner for Kolumbus, the public transport authority in
+    Rogaland, Norway. Travellers can plan journeys between stops, addresses and
+    businesses, see real-time departures and service disruptions, and check
+    prices. I led the front-end development, then took over as lead developer,
+    responsible for project management, software architecture and communication
+    with the client.
+  tags: [Vue.js, Vuetify, ASP.NET Core, Microsoft Azure]
+
+- name: HentMeg On-Demand Public Transport Service
+  role: Lead developer
+  dates: 2018 to present
+  url: https://hentmeg.no/
+  image: /assets/img/projects/hentmeg.jpg
+  image_position: center 75%
+  image_alt: The HentMeg app, with a map of Norway marking the Rogaland and Nordland service areas
+  text: >-
+    An on-demand public transport service that combines the convenience of
+    ride-hailing with the low cost of public transport. The app is the front end
+    for Spare Launch, an automated on-demand transport platform by Spare Labs.
+    I led its design and development.
+  tags: [Vue.js, Vuetify, ASP.NET Core]
+
+- name: Kolumbus Real-time Map
+  role: Lead frontend developer
+  dates: 2017 to present
+  url: https://kart.kolumbus.no/
+  image: /assets/img/projects/kolumbus-realtime-map.jpg
+  image_position: center
+  image_alt: The real-time map of central Stavanger, with a live marker for each vehicle
+  text: >-
+    A real-time monitoring system that shows passengers where every Kolumbus
+    vehicle is. I led the design and development of the front end, worked on the
+    Azure Functions that process vehicle data, and helped build the storage
+    behind the playback feature.
+  tags: [Vue.js, Vuex, gRPC-Web, ASP.NET Core, Azure Functions, Azure Storage]
+
+- name: HjemJobbHjem
+  role: Lead frontend developer
+  dates: 2016 to present
+  note: Internal service, so it needs a login and has no public link.
+  text: >-
+    A programme that encourages employees to commute to work by public
+    transport. I worked on the initial development, then handed the project
+    over while I focused on other work. I've recently returned to lead a
+    complete UI and UX redesign, moving the front end to Vue.js and Vuetify
+    and the back end to ASP.NET Core.
+  tags: [Vue.js, Vuetify, ASP.NET Core]
+
+- name: Kolumbus Website
+  role: Lead frontend developer
+  dates: 2014 to present
+  url: https://www.kolumbus.no/
+  image: /assets/img/projects/kolumbus-website.jpg
+  image_position: center 60%
+  image_alt: The Kolumbus homepage, with the journey search form and links to timetables, tickets and service updates
+  text: >-
+    The main website for Kolumbus, built on EPiServer CMS. I was part of the
+    initial development, with .NET MVC on the back end and Bootstrap on the
+    front end, and have worked on its many refreshes and redesigns since.
+  tags: [EPiServer CMS, .NET MVC, Bootstrap]

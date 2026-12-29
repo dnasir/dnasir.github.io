@@ -93,27 +93,23 @@ redirect_from:
   </ol>
 </section>
 
-<section class="wrap row" id="work">
-  <h2>Selected work</h2>
-  <div class="cards">
-    <article class="card wide">
-      <img src="{{ '/assets/img/2021/rtmap-screenshot.png' | relative_url }}" alt="City map with a marker for each tracked vehicle, from the demo app in the series" loading="lazy">
-      <div>
-        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Live public transport tracking</h3>
-        <p>My team developed real-time tracking and monitoring tools for a public transport company. I wrote a series on streaming vehicle positions to the browser, covering <a href="{{ site.baseurl }}{% post_url 2020/2020-11-11-realtime-web-apps-with-grpc-part-1 %}">the server</a> and <a href="{{ site.baseurl }}{% post_url 2021/2021-02-10-realtime-web-apps-with-grpc-part-2 %}">the front end</a>.</p>
-        <ul class="tags" aria-label="Built with"><li>gRPC</li><li>.NET Core</li><li>Vue</li></ul>
-      </div>
-    </article>
-    <article class="card">
-      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M3 12h6M15 12h6"/></svg><a href="{{ site.baseurl }}{% post_url 2022/2022-01-31-using-git-hooks-to-enforce-development-policies %}">Automated commit checks</a></h3>
-      <p>Linting and unit tests that run before code is committed, using plain Git hooks.</p>
-      <ul class="tags" aria-label="Built with"><li>Git hooks</li><li>ESLint</li><li>Prettier</li><li>lint-staged</li></ul>
-    </article>
-    <article class="card">
-      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><a href="{{ site.baseurl }}{% post_url 2018/2018-11-24-how-to-auto-publish-github-sites-using-azure-functions %}">Scheduled publishing</a></h3>
-      <p>An Azure Function that rebuilds a GitHub Pages site daily, so posts go live on schedule.</p>
-      <ul class="tags" aria-label="Built with"><li>Azure Functions</li><li>GitHub Pages</li></ul>
-    </article>
+<section class="wrap row" id="projects">
+  <h2>Projects</h2>
+  <div>
+    <p class="section-intro muted">Client projects I've led or worked on at Geta Digital.</p>
+    <div class="cards">
+      {% for project in site.data.projects %}
+      <article class="card{% if forloop.first %} wide{% endif %}">
+        {% if project.image %}<img src="{{ project.image | relative_url }}" alt="{{ project.image_alt }}" loading="lazy"{% if project.image_position %} style="object-position: {{ project.image_position }}"{% endif %}>{% else %}<div class="card-art" aria-hidden="true"></div>{% endif %}
+        <h3>{{ project.name }}</h3>
+        <p class="card-meta">{{ project.role }}<br>{{ project.dates }}</p>
+        <p>{{ project.text }}</p>
+        <ul class="tags" aria-label="Built with">{% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+        {% if project.url %}<p class="card-action"><a class="button secondary small" href="{{ project.url }}" aria-label="Visit project: {{ project.name }}">Visit project</a></p>{% endif %}
+        {% if project.note %}<p class="card-note">{{ project.note }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
   </div>
 </section>
 

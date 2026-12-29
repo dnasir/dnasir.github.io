@@ -209,14 +209,20 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: roun
 .jobs p + p { margin-top: 0.6rem; }
 
 /* Project cards */
-.cards { display: grid; gap: 1.25rem; }
-.card { display: grid; align-content: start; gap: 0.75rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.card h3 { display: flex; align-items: center; gap: 0.6rem; }
-.card h3 svg { flex: none; width: 1.3rem; height: 1.3rem; color: var(--accent); }
+.cards { display: grid; gap: 1.25rem; align-items: start; }
+.card { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+/* Tags sit at the bottom, so cards stretched to the same height still line up */
+.card .tags { margin-top: auto; padding-top: 0.25rem; }
+/* Stands in for a screenshot, so cards without one keep the same layout */
+.card-art { flex: none; height: 11rem; margin-bottom: 0.5rem; border: 1px solid var(--line); border-radius: 8px; background: radial-gradient(circle at 1px 1px, var(--dot) 1.2px, transparent 0) 0 0 / 18px 18px, linear-gradient(180deg, var(--hero-top), var(--hero-bottom)); }
 .card p { color: var(--muted); }
-.card.wide { gap: 1.5rem; }
-.card.wide > div { display: grid; align-content: center; gap: 0.75rem; }
-.card.wide img { width: 100%; height: 14rem; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+.card .card-meta { margin-top: -0.4rem; font-size: 0.9375rem; }
+.card img { width: 100%; height: 11rem; object-fit: cover; object-position: top center; border-radius: 8px; border: 1px solid var(--line); margin-bottom: 0.5rem; }
+.card-action { padding-top: 0.5rem; }
+.button.small { padding: 0.55rem 0.95rem; font-size: 0.9375rem; }
+.card .button.secondary:hover { background: var(--ground); }
+.card .card-note { padding-top: 0.5rem; font-size: 0.9375rem; font-style: italic; }
+.section-intro { margin-bottom: 1.5rem; }
 .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; list-style: none; margin-top: 0.25rem; }
 .tags li { padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--tag); color: var(--tag-ink); font-size: 0.875rem; font-weight: 550; }
 
@@ -291,14 +297,21 @@ pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: norm
   .stack ul { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
   .row { grid-template-columns: 13rem 1fr; gap: 3rem; padding-block: 3.75rem; }
   .pair { grid-template-columns: 1fr 1fr; }
-  .cards { grid-template-columns: 1fr 1fr; }
-  .card.wide { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: 2rem; }
   .facts > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; }
   .post-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 2rem; }
   .post-list time { white-space: nowrap; }
   .year { grid-template-columns: 13rem 1fr; gap: 3rem; }
   .post-nav { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
   .post-nav .next { text-align: right; grid-column: 2; }
+}
+/* Project cards go side by side only when each column is wide enough to read.
+   Every row is then the same height, set by the tallest card. */
+@media (min-width: 64rem) {
+  .cards { grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; align-items: stretch; }
+  /* The wide card puts its screenshot on the left and the text on the right */
+  .card.wide { display: grid; grid-column: 1 / -1; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, auto) 1fr; align-content: start; column-gap: 2rem; }
+  .card.wide > img { grid-row: 1 / span 6; align-self: stretch; height: 100%; min-height: 16rem; margin: 0; }
+  .card.wide > :not(img) { grid-column: 2; }
 }
 @media (max-width: 47.99rem) {
   .site-header { position: static; }
