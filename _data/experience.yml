@@ -1,0 +1,28 @@
+# Newest first. Shown on the homepage.
+- role: Senior Web Developer
+  org: Geta Digital
+  dates: January 2012 to now
+  place: Riga, Latvia
+  key: geta
+  text: >-
+    I work on every part of our client projects: planning, software architecture,
+    development, testing, deployment and support. I also mentor other developers
+    through pair programming, hackathons and in-house meetups.
+- role: Freelance Web Developer
+  dates: May 2011 to January 2012
+  place: Jūrmala, Latvia
+  key: freelance
+  text: Front-end and back-end development, mostly in PHP and JavaScript, with Drupal and MODX.
+- role: Research and Development Team Member
+  org: Infinitec
+  dates: October 2010 to April 2011
+  place: Yamagata, Japan
+  key: infinitec
+  text: >-
+    Server-side programming and the web interface for internet security software.
+    I also set up and maintained the company's virtual servers.
+- role: Master's in Management of Technology, Bachelor's in Informatics
+  org: Yamagata University
+  dates: 2003 to 2010
+  place: Yamagata, Japan
+  key: university

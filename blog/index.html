@@ -1,0 +1,33 @@
+---
+layout: default
+title: Blog
+description: "Dzulqarnain Nasir's posts on web development, tooling and software architecture."
+redirect_from:
+  - /page-2/
+  - /page-3/
+  - /page-4/
+  - /page-5/
+  - /page-6/
+  - /page-7/
+  - /page-8/
+  - /page-9/
+  - /page-10/
+  - /page-11/
+  - /page-12/
+  - /page-13/
+---
+<div class="wrap page">
+  <h1>Blog</h1>
+  <p class="lead">Notes on web development, tooling and architecture, going back to 2010.</p>
+  {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  {% for year in years %}
+  <section class="year">
+    <h2>{{ year.name }}</h2>
+    <ul class="post-list">
+      {% for post in year.items %}
+      <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a><time class="muted" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%-d %b' }}</time></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>

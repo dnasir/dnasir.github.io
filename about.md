@@ -1,39 +1,18 @@
 ---
-layout: default
+layout: page
 title: About me
-date: 2011-08-02 02:24
+permalink: /about/
+description: "A bit more about Dzulqarnain Nasir, a software engineer based in Latvia."
 ---
-Hi! I'm Dzul - it's short for Dzulqarnain, and depending on where you're from, it might be a mouthful to pronounce.
 
-I'm a fullstack web developer based in Latvia. I work with front-end technologies like HTML, CSS, JavaScript, as well as back-end technologies like ASP.NET (C# MVC). I'm a Microsoft Certified Software Associate, and an EPiServer CMS Certified Developer.
+![A sandy beach at sunset, with a line of dark trees]({{ '/assets/img/touring.jpg' | relative_url }})
 
-I enjoy working with them as well as writing about them. I have found that sharing my knowledge further cements said knowledge into my own head. And since I'm rather forgetful at times, I need all the help I can get.
+Hi! I'm Dzul. It's short for Dzulqarnain, which, depending on where you're from, might be a mouthful to pronounce.
 
-In my spare time, I enjoy computer gaming (I'm a huge fan of Battlefield and DotA 2), travelling, tinkering (I like to break stuff so I can put them back together), playing music (I play the drums), and blogging (when I have some spare time - which, when you're an avid gamer with three active kids, is pretty much non-existent).
+I'm a software engineer based in Latvia, and I've been building for the web since 2010. I studied informatics and management of technology at Yamagata University in Japan before moving into web development. You can see what I do and where I've worked on [my profile]({{ '/' | relative_url }}).
 
-I also enjoy meeting new people, especially those with similar interests, so don't hesitate to get in touch with me about anything.
+I also [write about my work]({{ '/blog/' | relative_url }}). I've found that sharing what I know cements it in my own head, and since I'm rather forgetful at times, I need all the help I can get.
 
-## Skillset
+In my spare time I enjoy computer games (I'm a huge fan of Battlefield and Dota 2), travelling, playing the drums, and tinkering, which mostly means breaking stuff so I can put it back together. With three active kids, that spare time is pretty much non-existent.
 
-### Languages
-
-* JavaScript/TypeScript
-* C#
-
-### Frameworks
-
-* VueJS
-* AngularJS
-* jQuery
-* ASP.NET MVC
-* ASP.NET Core
-
-### Platforms
-
-* Microsoft Azure
-* Google Firebase
-
-## Qualifications
-
-* Microsoft Certified Software Associate (Web Applications)
-* EPiServer CMS Certified Developer
+I like meeting new people, especially those with similar interests, so don't hesitate to [get in touch]({{ '/#contact' | relative_url }}) about anything.

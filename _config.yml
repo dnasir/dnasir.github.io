@@ -1,177 +1,68 @@
-# Config
-# ========================================================================================
+# Site
+title:        Dzulqarnain Nasir
+tagline:      Senior Software Engineer
+description:  >-
+  Senior software engineer in Latvia. I build web applications with .NET,
+  TypeScript and Vue, and the internal tools that help development teams ship them.
+url:          https://www.dnasir.com
+baseurl:      ''
+lang:         en
+permalink:    /:year/:month/:day/:title/
+future:       false
+excerpt_separator: <!--more-->
 
-github:                [metadata]
-
-# IMPORTANT: Set the URL of your site.
-# Set to https://<username>.github.io when hosting on GitHub Pages
-# (unless you are using a custom domain).
-url:                   https://www.dnasir.com
-
-# IMPORTANT: Set The "base URL" of your site.
-#
-# When hosting your site in a subdirectory of a server, set to /<name of directory>
-# (with leading /, but without the < >)
-# Use the empty string '' otherwise.
-#
-# When using GitHub Pages, set to '' when hosting a user- or organization page,
-# i.e. when the name of the repository looks like <username>.github.io.
-# Otherwise, set to /<name of repository> (with leading /, but without the < >).
-baseurl:               ''
-
-# Language of your content in 2-letter code, e.g.: en, de.
-# You may also provide a location, e.g.: en-us, de_AT.
-lang:                  en
-
-# The title of your blog. Used in the sidebar and the browser tab.
-title:                 Dzulqarnain Nasir
-
-# A short description (~150 chars) of the page used for the meta description tag.
-# Can use markdown, but no more than one paragraph (enforced by `>`)
-description:           >
-  Blog of Dzulqarnain Nasir - full-stack web developer, MCSA, and EPiServer CMS Certified Developer
-
-# A list of keywords for your blog
-keywords:              [web development, javascript, js, html, html5, ecmascript, es6, asp.net, c#, episerver, vuejs, vue]
-
-# Used by jekyll-seo-tag...
-logo:                  /assets/icons/icon.png
-
-# This should be the same author as first entry in `_data/authors.yml`.
-# Duplication is necessary due to the `jekyll-feed`, `jekyll-seo-tag` plugin.
+# You. The email address is shown on the homepage, the footer and the RSS feed.
 author:
-  name:                Dzulqarnain Nasir
-  email:               dzul1983@gmail.com
-  # Used by `jekyll-seo-tag`:
-  twitter:             therealdnasir
-  github:              dnasir
+  name:       Dzulqarnain Nasir
+  email:      dzulqarnain.nasir@gmail.com
+  twitter:    therealdnasir
+twitter:
+  username:   therealdnasir
+  card:       summary
+social:
+  name:       Dzulqarnain Nasir
+  links:
+    - https://www.linkedin.com/in/dnasir/
+    - https://github.com/dnasir
+linkedin_url: https://www.linkedin.com/in/dnasir/
+github_url:   https://github.com/dnasir
 
-# This text will appear in a `<small>` tag in the footer of every page.
-copyright:             © 2019. All rights reserved.
+# Main menu
+navigation:
+  - title: Experience
+    url: /#experience
+  - title: Blog
+    url: /blog/
+  - title: About
+    url: /about/
+  - title: Contact
+    url: /#contact
 
-# Format of the permalinks
-permalink:             /:year/:month/:day/:title/
-
-# Pagination configuration (used by the `blog` layout)
-paginate:              5
-paginate_path:         /page-:num/
-
-# 3rd Party Integrations
-# ----------------------------------------------------------------------------------------
-
-# Set your Google Analytics id to receive `pageview` events.
-# To remove Google Anaylics from your page, remove the line below.
-google_analytics:      UA-31378875-1
-
-# Setting a disqus shortname will enable the comment section on
-# pages with `comments: true` in the front matter.
-disqus:                dzulqarnainnasir
-
-# File inclusion/exclusion
-# ========================================================================================
-
-exclude:
-  - vendor
-  - Gemfile
-  - Gemfile.lock
-  - node_modules
-  - package.json
-  - package-lock.json
-include:
-  - LICENSE.md
-
-
-# Plugins and Plugin Configuration
-# ========================================================================================
+# Services
+google_analytics: G-NNSN2NTSS8
+google_site_verification: 1UPmBlY2j-b6aBUZ7XylQvcre5uTNF99I3snEfyGlNM
+disqus:       dzulqarnainnasir
 
 plugins:
-  - jekyll-avatar
-  # - jekyll-default-layout
   - jekyll-feed
-  # - jekyll-gist
-  # - jekyll-optional-front-matter
-  - jekyll-paginate
-  # - jekyll-readme-index
-  # - jekyll-redirect-from
+  - jekyll-redirect-from
   - jekyll-relative-links
-  # - jekyll-remote-theme
   - jekyll-seo-tag
   - jekyll-sitemap
-  # - jekyll-titles-from-headings
-
-# Theme
-# ---------------------------------------------------------------------------------------
-
-remote_theme:          "brianmaierjr/long-haul"
-
-# SEO Tag
-# ---------------------------------------------------------------------------------------
-
-# Where you proof that you own this site (used by jekyll-seo-tag)
-google_site_verification: 1UPmBlY2j-b6aBUZ7XylQvcre5uTNF99I3snEfyGlNM
-
-# Used on index and about sites
-social:
-  name:                Dzulqarnain Nasir
-  github:              dnasir
-  twitter:             therealdnasir
-#   links:
-#     - https://twitter.com/<username>
-#     - https://github.com/<username>
-
-
-# Other Plugins
-# ---------------------------------------------------------------------------------------
-
-optional_front_matter:
-  remove_originals:    true
-
-readme_index:
-  remove_originals:    true
 
 relative_links:
-  collections:         true
-
-titles_from_headings:
-  strip_title:         true
-  collections:         true
+  collections: true
 
 kramdown:
-  footnote_backlink:   '&#x21a9;&#xfe0e;'
-  math_engine:         mathjax
-  math_engine_opts:
-    preview:           true
-    preview_as_code:   true
+  footnote_backlink: '&#x21a9;&#xfe0e;'
 
-compress_html:
-  comments:            ["<!-- ", " -->"]
-  clippings:           all
-  endings:             all
-  ignore:
-    envs:              [development]
-
-sass:
-  style:               compressed
-
-excerpt_separator:     <!--more-->
-
-navigation:
-  - title: Home
-    url: index.html
-  - title: About
-    url: /about
-  - title: GitHub
-    url: https://github.com/dnasir
-    external: true
-
-future: false
+exclude: [vendor, Gemfile, Gemfile.lock, node_modules, package.json, package-lock.json, README.md]
 
 defaults:
-  -
-    scope:
-      path: ""
-      type: "posts"
+  - scope: { path: "" }
     values:
-      layout: "post"
+      image: /assets/img/profile-photo.jpg
+  - scope: { path: "", type: posts }
+    values:
+      layout: post
       comments: true
-      image: profile-photo.jpg

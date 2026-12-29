@@ -1,26 +1,125 @@
 ---
 layout: default
-title: Home
+title: Senior Software Engineer
 ---
-
-<div class="home" id="home">
-  <ul class="posts noList">
-    {% for post in paginator.posts %}
-      <li>
-        <span class="date">{{ post.date | date: '%B %d, %Y' }}</span>
-        <h3><a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a></h3>
-        {{ post.excerpt | markdownify }}
-        {% if post.content contains site.excerpt_separator %}<a class="post-link" href="{{ post.url | prepend: site.baseurl }}">Read more &raquo;</a>{% endif %}
-      </li>
-    {% endfor %}
-  </ul>
-  <!-- Pagination links -->
-  <div class="pagination">
-    {% if paginator.previous_page %}
-      <a href="{{ paginator.previous_page_path | prepend: site.baseurl }}" class="previous button__outline">Newer Posts</a> 
-    {% endif %}
-    {% if paginator.next_page %}
-      <a href="{{ paginator.next_page_path | prepend: site.baseurl }}" class="next button__outline">Older Posts</a>
-    {% endif %}
+<section class="wrap hero">
+  <div>
+    <h1>I'm Dzul Nasir, a senior software engineer who builds web applications and the tools behind them</h1>
+    <p class="lead">I work across the full stack with .NET, TypeScript and Vue. Since 2012 I've been building client projects at Geta Digital in Riga, from first plans through to live support.</p>
+    <p class="actions">
+      <a class="button" href="mailto:{{ site.author.email }}">Email me</a>
+      <a class="button secondary" href="{{ site.linkedin_url }}">View my LinkedIn</a>
+    </p>
   </div>
-</div>
+  <img src="{{ '/assets/img/profile-photo.jpg' | relative_url }}" alt="Portrait of Dzul Nasir, smiling" width="460" height="460">
+</section>
+
+<section class="wrap row">
+  <h2>What I do</h2>
+  <div class="pair">
+    <div>
+      <h3>Full-stack development</h3>
+      <p>I build the back end and the interface, then test, deploy and support what I've built.</p>
+    </div>
+    <div>
+      <h3>Software architecture</h3>
+      <p>I take part in projects from the planning stage and help decide how the system fits together.</p>
+    </div>
+    <div>
+      <h3>Developer tooling</h3>
+      <p>I optimise systems and create internal tools that make development work smoother.</p>
+    </div>
+    <div>
+      <h3>Mentoring</h3>
+      <p>I help other developers grow through pair programming, hackathons and in-house meetups.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap row" id="experience">
+  <h2>Experience and education</h2>
+  <div>
+    {% assign year = site.time | date: '%Y' | plus: 0 %}
+    <div class="career" aria-hidden="true">
+      <div class="career-bar">
+        <span class="university" style="flex-grow:7"></span>
+        <span class="infinitec" style="flex-grow:.6"></span>
+        <span class="freelance" style="flex-grow:.7"></span>
+        <span class="geta" style="flex-grow:{{ year | minus: 2012 | plus: 1 }}"></span>
+      </div>
+      <div class="career-scale">
+        <span style="flex-grow:7.6">2003, Japan</span>
+        <span style="flex-grow:{{ year | minus: 2012 | plus: 1.7 }}">2011, Latvia</span>
+        <span class="end">Now</span>
+      </div>
+    </div>
+    <ol class="jobs">
+      {% for job in site.data.experience %}
+      <li class="{{ job.key }}">
+        <h3>{{ job.role }}</h3>
+        <p class="muted">{% if job.org %}{{ job.org }}, {% endif %}{{ job.place }}<br>{{ job.dates }}</p>
+        {% if job.text %}<p>{{ job.text }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="wrap row">
+  <h2>Selected work</h2>
+  <div class="work">
+    <article class="feature">
+      <img src="{{ '/assets/img/2021/rtmap-screenshot.png' | relative_url }}" alt="City map with a marker for each tracked vehicle, from the demo app in the series" loading="lazy">
+      <div>
+        <h3>Live public transport tracking</h3>
+        <p>My team developed real-time tracking and monitoring tools for a public transport company. I wrote a series on streaming vehicle positions to the browser with gRPC, .NET Core and Vue, covering <a href="{{ site.baseurl }}{% post_url 2020/2020-11-11-realtime-web-apps-with-grpc-part-1 %}">the server</a> and <a href="{{ site.baseurl }}{% post_url 2021/2021-02-10-realtime-web-apps-with-grpc-part-2 %}">the front end</a>.</p>
+      </div>
+    </article>
+    <div class="pair">
+      <article>
+        <h3><a href="{{ site.baseurl }}{% post_url 2022/2022-01-31-using-git-hooks-to-enforce-development-policies %}">Automated commit checks</a></h3>
+        <p>Linting and unit tests that run before code is committed, using plain Git hooks.</p>
+      </article>
+      <article>
+        <h3><a href="{{ site.baseurl }}{% post_url 2018/2018-11-24-how-to-auto-publish-github-sites-using-azure-functions %}">Scheduled publishing</a></h3>
+        <p>An Azure Function that rebuilds a GitHub Pages site daily, so posts go live on schedule.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="wrap row">
+  <h2>Skills</h2>
+  <dl class="facts">
+    <div><dt>Front end</dt><dd>TypeScript, JavaScript, Vue, WebGL, HTML, CSS</dd></div>
+    <div><dt>Back end</dt><dd>C#, ASP.NET Core, ASP.NET MVC, gRPC, EPiServer CMS (now Optimizely)</dd></div>
+    <div><dt>Platforms</dt><dd>Microsoft Azure, Google Firebase, Linux</dd></div>
+    <div><dt>Certifications</dt><dd>Microsoft Certified Solutions Developer (MCSD), EPiServer CMS Certified Developer</dd></div>
+    <div><dt>Languages</dt><dd>English, Malay and Japanese (native or bilingual), Indonesian (limited working), Latvian (elementary)</dd></div>
+  </dl>
+</section>
+
+<section class="wrap row">
+  <h2>From the blog</h2>
+  <div>
+    <ul class="post-list">
+      {% for post in site.posts limit:3 %}
+      <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a><time class="muted" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %Y' }}</time></li>
+      {% endfor %}
+    </ul>
+    <p><a href="{{ '/blog/' | relative_url }}">See all {{ site.posts | size }} posts</a></p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap row">
+    <h2>Contact</h2>
+    <div>
+      <p class="lead">The best way to reach me is by email or on LinkedIn.</p>
+      <p class="actions">
+        <a class="button" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+        <a class="button secondary" href="{{ site.linkedin_url }}">Message me on LinkedIn</a>
+      </p>
+    </div>
+  </div>
+</section>

@@ -1,34 +1,26 @@
 ---
 layout: default
 ---
-<div class="post">
-  <h1 class="postTitle">{{ page.title }}</h1>
-  <p class="meta">{{ page.date | date: '%B %d, %Y' }} | <span class="time">{{ page.content | number_of_words | divided_by:180 }}</span> Minute Read</p>
-
-  {{ content }}
-
-  <!-- DISQUS -->
-  {% if page.comments %}
-    <p id="disqus_thread"></p>
-    <script>!function(){var t=document,e=t.createElement("script");e.src="https://dzulqarnainnasir.disqus.com/embed.js",e.setAttribute("data-timestamp",+new Date),(t.head||t.body).appendChild(e)}();</script>
-    <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-  {% endif %}
-
-  <!-- POST NAVIGATION -->
-  <div class="postNav clearfix">
-    {% if page.previous.url %} 
-      <a class="prev{% if page.previous.image %} image{% endif %}" href="{{ page.previous.url | prepend: site.baseurl }}"><span>&laquo;&nbsp;{{ page.previous.title }}</span>
-      {% if page.previous.image %} 
-        <img src="{{ '/assets/img/' | prepend: site.baseurl | append: page.previous.image }}" alt="">
-      {% endif %}
-    </a>
-    {% endif %}  
-    {% if page.next.url %}  
-      <a class="next{% if page.next.image %} image{% endif %}" href="{{ page.next.url | prepend: site.baseurl }}"><span>{{ page.next.title }}&nbsp;&raquo;</span>
-      {% if page.next.image %} 
-        <img src="{{ '/assets/img/' | prepend: site.baseurl | append: page.next.image }}" alt="">
-      {% endif %} 
-      </a>
-    {% endif %} 
+<article class="wrap page">
+  <header>
+    {% assign minutes = content | strip_html | number_of_words | divided_by: 180 | at_least: 1 %}
+    <h1>{{ page.title }}</h1>
+    <p class="muted"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%-d %B %Y' }}</time>, {{ minutes }} minute read</p>
+  </header>
+  <div class="prose">
+    {{ content }}
   </div>
-</div>
+
+  <nav class="post-nav" aria-label="More posts">
+    {% if page.previous.url %}<a href="{{ page.previous.url | relative_url }}"><span class="muted">Previous post</span>{{ page.previous.title }}</a>{% endif %}
+    {% if page.next.url %}<a class="next" href="{{ page.next.url | relative_url }}"><span class="muted">Next post</span>{{ page.next.title }}</a>{% endif %}
+  </nav>
+
+  {% if page.comments and site.disqus %}
+  <section class="comments" aria-label="Comments">
+    <div id="disqus_thread"></div>
+    <script>!function(){var d=document,s=d.createElement("script");s.src="https://{{ site.disqus }}.disqus.com/embed.js";s.setAttribute("data-timestamp",+new Date);(d.head||d.body).appendChild(s)}();</script>
+    <noscript>Turn on JavaScript to see the comments.</noscript>
+  </section>
+  {% endif %}
+</article>
