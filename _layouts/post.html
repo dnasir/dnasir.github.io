@@ -1,12 +1,15 @@
 ---
 layout: default
 ---
-<article class="wrap page">
-  <header>
-    {% assign minutes = content | strip_html | number_of_words | divided_by: 180 | at_least: 1 %}
-    <h1>{{ page.title }}</h1>
-    <p class="muted"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%-d %B %Y' }}</time>, {{ minutes }} minute read</p>
+<article>
+  <header class="masthead page-head">
+    <div class="wrap">
+      {% assign minutes = content | strip_html | number_of_words | divided_by: 180 | at_least: 1 %}
+      <h1>{{ page.title }}</h1>
+      <p><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%-d %B %Y' }}</time>, {{ minutes }} minute read</p>
+    </div>
   </header>
+  <div class="wrap page">
   <div class="prose">
     {{ content }}
   </div>
@@ -23,4 +26,5 @@ layout: default
     <noscript>Turn on JavaScript to see the comments.</noscript>
   </section>
   {% endif %}
+  </div>
 </article>

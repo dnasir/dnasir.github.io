@@ -1,17 +1,35 @@
 ---
 layout: default
 title: Senior Software Engineer
+redirect_from:
+  - /about/
 ---
-<section class="wrap hero">
-  <div>
-    <h1>I'm Dzul Nasir, a senior software engineer who builds web applications and the tools behind them</h1>
-    <p class="lead">I work across the full stack with .NET, TypeScript and Vue. Since 2012 I've been building client projects at Geta Digital in Riga, from first plans through to live support.</p>
-    <p class="actions">
-      <a class="button" href="mailto:{{ site.author.email }}">Email me</a>
-      <a class="button secondary" href="{{ site.linkedin_url }}">View my LinkedIn</a>
-    </p>
+<section class="masthead">
+  <div class="wrap hero">
+    <div>
+      <h1>I'm Dzul, a senior software engineer who builds web applications and the tools behind them</h1>
+      <p class="lead">I work across the full stack with .NET, TypeScript and Vue. Since 2012 I've been building client projects at Geta Digital, from first plans through to live support.</p>
+      <p class="actions">
+        <a class="button" href="mailto:{{ site.author.email }}">Email me</a>
+        <a class="button secondary" href="{{ site.linkedin_url }}">View my LinkedIn</a>
+      </p>
+    </div>
+    <img src="{{ '/assets/img/profile-photo.jpg' | relative_url }}" alt="Portrait of Dzul Nasir, smiling" width="460" height="460">
   </div>
-  <img src="{{ '/assets/img/profile-photo.jpg' | relative_url }}" alt="Portrait of Dzul Nasir, smiling" width="460" height="460">
+  {% assign year = site.time | date: '%Y' | plus: 0 %}
+  <div class="wrap career" aria-hidden="true">
+    <div class="career-bar">
+      <span class="university" style="flex-grow:7;--i:0"></span>
+      <span class="infinitec" style="flex-grow:.6;--i:1"></span>
+      <span class="freelance" style="flex-grow:.7;--i:2"></span>
+      <span class="geta" style="flex-grow:{{ year | minus: 2012 | plus: 1 }};--i:3"></span>
+    </div>
+    <div class="career-scale">
+      <span style="flex-grow:7.6">2003, Japan</span>
+      <span style="flex-grow:{{ year | minus: 2012 | plus: 1.7 }}">2011, Latvia</span>
+      <span class="end">Now</span>
+    </div>
+  </div>
 </section>
 
 <section class="wrap row">
@@ -39,20 +57,6 @@ title: Senior Software Engineer
 <section class="wrap row" id="experience">
   <h2>Experience and education</h2>
   <div>
-    {% assign year = site.time | date: '%Y' | plus: 0 %}
-    <div class="career" aria-hidden="true">
-      <div class="career-bar">
-        <span class="university" style="flex-grow:7"></span>
-        <span class="infinitec" style="flex-grow:.6"></span>
-        <span class="freelance" style="flex-grow:.7"></span>
-        <span class="geta" style="flex-grow:{{ year | minus: 2012 | plus: 1 }}"></span>
-      </div>
-      <div class="career-scale">
-        <span style="flex-grow:7.6">2003, Japan</span>
-        <span style="flex-grow:{{ year | minus: 2012 | plus: 1.7 }}">2011, Latvia</span>
-        <span class="end">Now</span>
-      </div>
-    </div>
     <ol class="jobs">
       {% for job in site.data.experience %}
       <li class="{{ job.key }}">
@@ -108,6 +112,18 @@ title: Senior Software Engineer
       {% endfor %}
     </ul>
     <p><a href="{{ '/blog/' | relative_url }}">See all {{ site.posts | size }} posts</a></p>
+  </div>
+</section>
+
+<section class="wrap row" id="about">
+  <h2>About me</h2>
+  <div class="about">
+    <img src="{{ '/assets/img/touring.jpg' | relative_url }}" alt="A sandy beach at sunset, with a line of dark trees" loading="lazy">
+    <p>I'm Dzul, short for Dzulqarnain. I'm a software engineer originally from Malaysia and now based in Latvia, and I've been building for the web since 2010.</p>
+    <p>I studied informatics and then management of technology at Yamagata University in Japan, where I also started my career. I moved to Latvia in 2011 and have worked here ever since.</p>
+    <p>I <a href="{{ '/blog/' | relative_url }}">write about my work</a> on my blog. Writing up a solution is how I make sure I've understood it properly.</p>
+    <p>Outside work, I play the drums, travel, play computer games and take things apart to see how they work. Most of my spare time goes to my three kids.</p>
+    <p>I'm always glad to hear from people working on similar things, so feel free to <a href="#contact">get in touch</a>.</p>
   </div>
 </section>
 
