@@ -8,5 +8,24 @@
     {{ content }}
   </main>
   {% include footer.html %}
+  <script>
+    // On small screens the menu folds behind a button. Without JavaScript it stays open.
+    (function () {
+      var header = document.querySelector('.site-header');
+      var button = header && header.querySelector('.menu-toggle');
+      if (!button) return;
+      function setOpen(open) {
+        button.setAttribute('aria-expanded', open);
+        header.classList.toggle('open', open);
+      }
+      header.classList.add('has-menu');
+      button.hidden = false;
+      button.addEventListener('click', function () { setOpen(button.getAttribute('aria-expanded') !== 'true'); });
+      header.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && header.classList.contains('open')) { setOpen(false); button.focus(); }
+      });
+    })();
+  </script>
 </body>
 </html>
