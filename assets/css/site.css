@@ -3,76 +3,13 @@
 @font-face { font-family: "Schibsted Grotesk"; src: url("../fonts/schibsted-grotesk-latin-wght-italic.woff2") format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
 
 /*
-  Colours. Light mode is below; dark mode is the two blocks after it
-  (one follows the system setting, one is used when the toggle picks dark).
+  Colours. The site is dark only; light values are used for printing.
   - ground / surface: page background and raised areas (header, cards)
   - accent: buttons, links, numbers
-  - band: the petrol contact section and footer, the same in both modes
+  - band: the petrol contact section and footer
   - career colours: warm for the Japan years, green for the Latvia years
 */
 :root {
-  color-scheme: light;
-  --ground: #eef3f2;
-  --hero-top: #f7faf9;
-  --hero-bottom: #e4eceb;
-  --surface: #f9fbfb;
-  --tint: #dfe8e6;
-  --ink: #112529;
-  --muted: #46595d;
-  --line: #cbd8d6;
-  --dot: #a7bfbc;
-  --accent: #0b5c60;
-  --accent-hover: #08464a;
-  --on-accent: #fff;
-  --link: #0b5c60;
-  --link-hover: #073e41;
-  --ring: #fff;
-  --glow: rgb(11 92 96 / 0.2);
-  --geta: #0f6b6e;
-  --code-key: #0b5c60;
-  --code-value: #8a4410;
-
-  --band: #0f3d45;
-  --band-deep: #0a2b31;
-  --on-band: #ecf3f2;
-  --on-band-muted: #a9c4c3;
-  --amber: #f2b04a;
-  --amber-hover: #f7c873;
-  --on-amber: #112529;
-
-  --university: #e3a063;
-  --infinitec: #c9743b;
-  --freelance: #74ac9d;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --ground: #0b1d21;
-    --hero-top: #12333a;
-    --hero-bottom: #0b1d21;
-    --surface: #10272c;
-    --tint: #14323a;
-    --ink: #e3edec;
-    --muted: #a0b6b8;
-    --line: #24454c;
-    --dot: #2a5058;
-    --accent: #5cc1b2;
-    --accent-hover: #86d4c8;
-    --on-accent: #08181b;
-    --link: #86d0ca;
-    --link-hover: #b4e5e0;
-    --ring: #1d434a;
-    --glow: rgb(92 193 178 / 0.22);
-    --geta: #5cc1b2;
-    --code-key: #86d0ca;
-    --code-value: #ecb27c;
-    --band: #12404a;
-    --band-deep: #08181b;
-    --amber: #f5bc5c;
-    --amber-hover: #f9d08a;
-  }
-}
-:root[data-theme="dark"] {
   color-scheme: dark;
   --ground: #0b1d21;
   --hero-top: #12333a;
@@ -93,10 +30,46 @@
   --geta: #5cc1b2;
   --code-key: #86d0ca;
   --code-value: #ecb27c;
+
   --band: #12404a;
   --band-deep: #08181b;
+  --on-band: #ecf3f2;
+  --on-band-muted: #a9c4c3;
   --amber: #f5bc5c;
   --amber-hover: #f9d08a;
+  --on-amber: #112529;
+
+  --university: #e3a063;
+  --infinitec: #c9743b;
+  --freelance: #74ac9d;
+}
+@media print {
+  :root {
+    color-scheme: light;
+    --ground: #eef3f2;
+    --hero-top: #f7faf9;
+    --hero-bottom: #e4eceb;
+    --surface: #f9fbfb;
+    --tint: #dfe8e6;
+    --ink: #112529;
+    --muted: #46595d;
+    --line: #cbd8d6;
+    --dot: #a7bfbc;
+    --accent: #0b5c60;
+    --accent-hover: #08464a;
+    --on-accent: #fff;
+    --link: #0b5c60;
+    --link-hover: #073e41;
+    --ring: #fff;
+    --glow: rgb(11 92 96 / 0.2);
+    --geta: #0f6b6e;
+    --code-key: #0b5c60;
+    --code-value: #8a4410;
+    --band: #0f3d45;
+    --band-deep: #0a2b31;
+    --amber: #f2b04a;
+    --amber-hover: #f7c873;
+  }
 }
 
 /* Base */
@@ -131,11 +104,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: roun
 .site-header nav a { display: inline-block; padding-block: 0.6rem; color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; }
 .site-header nav a:hover { color: var(--ink); border-bottom-color: var(--line); }
 .site-header nav a[aria-current] { border-bottom-color: var(--accent); }
-.theme-toggle { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
-.theme-toggle:hover { border-color: var(--muted); }
-.theme-toggle[hidden] { display: none; }
-.theme-toggle svg { width: 1.2rem; height: 1.2rem; }
-.theme-toggle[aria-pressed="true"] .moon, .theme-toggle[aria-pressed="false"] .sun { display: none; }
 
 /* Buttons */
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
@@ -308,9 +276,8 @@ pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: norm
 @media (max-width: 47.99rem) {
   .site-header { position: static; }
   .site-header .wrap { position: relative; display: block; padding-block: 0.9rem 0.25rem; }
-  .site-id { min-height: 2.75rem; align-items: center; padding-right: 3.5rem; }
+  .site-id { min-height: 2.75rem; align-items: center; }
   .site-header ul { gap: 0 1.1rem; }
-  .theme-toggle { position: absolute; top: 0.9rem; right: 0; }
   html { scroll-padding-top: 1rem; }
 }
 @media (max-width: 30rem) {
