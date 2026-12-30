@@ -1,0 +1,15 @@
+# Personal projects, newest first. Shown on the homepage under Side projects.
+# Takes the same fields as projects.yml.
+- name: Leaveway
+  role: Personal project
+  dates: 2026 to present
+  url: https://leaveway.teknosatria.com/
+  image: /assets/img/projects/leaveway.jpg
+  image_position: left top
+  image_alt: The Leaveway homepage, with the heading “Get the most days off from your leave” and a list of countries to choose from
+  text: >-
+    A leave planner that helps you get the most days off from your annual
+    leave. It places your leave days next to public holidays and weekends to
+    make longer breaks, and covers 32 countries. For some of them, it also
+    suggests where to go, based on flight and hotel prices and the usual
+    weather.

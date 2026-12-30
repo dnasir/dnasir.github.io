@@ -1,0 +1,8 @@
+<article class="card{% if include.wide %} wide{% endif %}">
+  {% if include.project.image %}<img src="{{ include.project.image | relative_url }}" alt="{{ include.project.image_alt }}" loading="lazy"{% if include.project.image_position %} style="object-position: {{ include.project.image_position }}"{% endif %}>{% else %}<div class="card-art" aria-hidden="true"></div>{% endif %}
+  <h3>{{ include.project.name }}</h3>
+  <p class="card-meta">{{ include.project.role }}<br>{{ include.project.dates }}</p>
+  <p>{{ include.project.text }}</p>
+  {% if include.project.url %}<p class="card-action"><a class="button secondary small" href="{{ include.project.url }}" aria-label="Visit project: {{ include.project.name }}">Visit project</a></p>{% endif %}
+  {% if include.project.note %}<p class="card-note">{{ include.project.note }}</p>{% endif %}
+</article>

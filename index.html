@@ -99,14 +99,19 @@ redirect_from:
     <p class="section-intro muted">Client projects I've led or worked on at Geta Digital.</p>
     <div class="cards">
       {% for project in site.data.projects %}
-      <article class="card{% if forloop.first %} wide{% endif %}">
-        {% if project.image %}<img src="{{ project.image | relative_url }}" alt="{{ project.image_alt }}" loading="lazy"{% if project.image_position %} style="object-position: {{ project.image_position }}"{% endif %}>{% else %}<div class="card-art" aria-hidden="true"></div>{% endif %}
-        <h3>{{ project.name }}</h3>
-        <p class="card-meta">{{ project.role }}<br>{{ project.dates }}</p>
-        <p>{{ project.text }}</p>
-        {% if project.url %}<p class="card-action"><a class="button secondary small" href="{{ project.url }}" aria-label="Visit project: {{ project.name }}">Visit project</a></p>{% endif %}
-        {% if project.note %}<p class="card-note">{{ project.note }}</p>{% endif %}
-      </article>
+      {% include project-card.html project=project wide=forloop.first %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="wrap row" id="side-projects">
+  <h2>Side projects</h2>
+  <div>
+    <p class="section-intro muted">Things I build in my own time.</p>
+    <div class="cards">
+      {% for project in site.data.side_projects %}
+      {% include project-card.html project=project wide=forloop.first %}
       {% endfor %}
     </div>
   </div>
