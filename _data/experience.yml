@@ -5,24 +5,35 @@
   place: Riga, Latvia
   key: geta
   text: >-
-    I work on every part of our client projects: planning, software architecture,
-    development, testing, deployment and support. I also mentor other developers
-    through pair programming, hackathons and in-house meetups.
+    I build web applications for clients, including travel planners, real-time
+    maps and on-demand transport services used by the public in Norway. I work
+    mainly with .NET, TypeScript and Vue, and have led several projects from
+    planning and architecture through to launch and support. I also mentor other
+    developers through pair programming, hackathons and in-house meetups.
 - role: Freelance Web Developer
   dates: May 2011 to January 2012
   place: Jūrmala, Latvia
   key: freelance
-  text: Front-end and back-end development, mostly in PHP and JavaScript, with Drupal and MODX.
+  text: >-
+    I worked on several professional website projects, using Drupal and MODX,
+    with custom PHP and JavaScript where they were needed. Many of the sites were
+    multilingual. One was a full revamp of a Latvian dermatology clinic's
+    website, with a forum in Latvian, Russian and English.
 - role: Research and Development Team Member
   org: Infinitec
   dates: October 2010 to April 2011
   place: Yamagata, Japan
   key: infinitec
   text: >-
-    Server-side programming and the web interface for internet security software.
-    I also set up and maintained the company's virtual servers.
+    I worked on internet security software for the Japanese market, writing the
+    server-side code in PHP and building the web interface. I also set up and
+    maintained the company's virtual servers, and wrote the documentation for
+    future administrators.
 - role: Master's in Management of Technology, Bachelor's in Informatics
   org: Yamagata University
   dates: 2003 to 2010
   place: Yamagata, Japan
   key: university
+  text: >-
+    I studied informatics for my bachelor's degree, then stayed on for a master's
+    in management of technology, which looks at the business side of engineering.
